@@ -1,64 +1,61 @@
-# AI Camp – ILT 1: Eksplorasi Daily Task Data Scientist
+# AI Camp – Dasar Pemrograman Python untuk Data Science
 
-Hands-on pengenalan alur kerja data scientist melalui kasus **pola keselamatan penumpang Titanic**. Materi mencakup konteks masalah, eksplorasi data, persiapan fitur, pemodelan Random Forest, evaluasi, inference, dan kesimpulan.
-
-> Karakteristik apa yang berkaitan dengan keselamatan penumpang, dan seberapa baik informasi tersebut dapat digunakan untuk memprediksi status keselamatan?
+Repositori ini berisi dua notebook pembelajaran dasar Python: pengenalan bahasa, konsep dasar dan struktur data, kemudian control flow, fungsi, dan unit testing. Keduanya dilengkapi latihan opsional menggunakan data transaksi penjualan sintetis untuk menghubungkan materi dengan data science.
 
 ## Tujuan pembelajaran
 
-- Memahami pertanyaan analisis, stakeholder, dan output proyek.
-- Memeriksa struktur, kelengkapan, distribusi, serta hubungan dalam data.
-- Menyiapkan fitur dan melatih model klasifikasi Random Forest.
-- Membaca accuracy, precision, recall, F1-score, dan confusion matrix.
-- Mencoba prediksi profil penumpang dan menjelaskan hasil beserta keterbatasannya.
+- Menggunakan variabel, operator, tipe data, dan konversi tipe di Python.
+- Menyimpan dan mengolah data menggunakan list, dictionary, string, tuple, dan set.
+- Menggunakan percabangan, perulangan, `break`, `continue`, dan penanganan exception.
+- Membuat fungsi yang dapat digunakan kembali dan mengujinya dengan `unittest`.
+- Menghitung pendapatan transaksi, memeriksa nilai yang tidak valid, dan merangkum pendapatan per kategori.
+- Menginterpretasikan hasil sesuai keterbatasan data: pendapatan berbeda dari laba, dan sampel kecil tidak mewakili seluruh penjualan.
+
+## Notebook dan urutan belajar
+
+1. **[Introduction, Basic Concept, and Data Structure](./%5BAI_Camp%5D_Introduction%2C_Basic_Concept%2C_and_Data_Structure.ipynb)**: pengenalan Python, variabel, operator, tipe data, list, dictionary, serta materi bonus string, tuple, dan set. Latihan opsional menggunakan list dan dictionary untuk menghitung pendapatan satu transaksi.
+2. **[Control Flow, Sub-Programs, dan Unit Testing](./%5BAI_Camp%5D_Control_Flow%2C_Sub_Programs%2C_dan_Unit_Testing.ipynb)**: percabangan, perulangan, exception handling, fungsi, modul pustaka standar, dan unit testing. Latihan opsional melanjutkan kasus transaksi dengan validasi harga/jumlah, ringkasan pendapatan per kategori, dan pengujian fungsi perhitungan.
 
 ## Struktur direktori
 
 ```text
 ilt-datascience/
-├── [AI Camp - ILT 1] Eksplorasi Daily Task Data Scientist.ipynb
-├── Titanic-Dataset.csv
+├── [AI_Camp]_Introduction,_Basic_Concept,_and_Data_Structure.ipynb
+├── [AI_Camp]_Control_Flow,_Sub_Programs,_dan_Unit_Testing.ipynb
 ├── README.md
 └── requirements.txt
 ```
 
+Data transaksi sudah ditulis langsung di dalam notebook. Tidak diperlukan dataset atau file CSV tambahan.
+
 ## Menjalankan di Google Colab
 
 1. Buka [Google Colab](https://colab.research.google.com/).
-2. Pilih **Open notebook → GitHub**, lalu masukkan alamat repositori `https://github.com/dicodingacademy/ilt-datascience`. Alternatifnya, unduh notebook dari repositori dan pilih **Upload**.
-3. Buka `[AI Camp - ILT 1] Eksplorasi Daily Task Data Scientist.ipynb`.
-4. Unggah `Titanic-Dataset.csv` dari repositori ke penyimpanan sesi melalui panel **Files** di Colab.
-5. Jalankan sel berurutan dari atas ke bawah. Notebook membaca CSV dengan `pd.read_csv('Titanic-Dataset.csv')`, sehingga nama file dan lokasinya perlu sesuai.
+2. Pilih **Open notebook → GitHub**, lalu masukkan `https://github.com/dicodingacademy/ilt-datascience`. Alternatifnya, gunakan **Upload** untuk membuka file notebook lokal.
+3. Buka notebook pertama, kemudian lanjutkan ke notebook kedua.
+4. Jalankan sel satu per satu sesuai urutan dan baca penjelasan di sekitarnya.
 
-Library utama notebook tersedia pada runtime standar Colab. `requirements.txt` disediakan untuk menyiapkan lingkungan lokal. Jika sesi Colab dimulai ulang, unggah kembali CSV bila file tersebut sudah tidak tersedia.
+Kode pembelajaran hanya menggunakan fitur Python dan pustaka standar; tidak perlu memasang dependensi tambahan di Colab. Beberapa ilustrasi menggunakan tautan gambar eksternal sehingga memerlukan koneksi internet untuk ditampilkan.
 
 ## Menjalankan secara lokal
 
-Contoh berikut menggunakan Python 3.12 pada Windows.
+Siapkan Python 3 dan jalankan perintah berikut dari PowerShell di folder proyek:
 
 ```powershell
-git clone https://github.com/dicodingacademy/ilt-datascience.git
-cd ilt-datascience
+cd C:\Users\Dicoding\ilt-datascience
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
 
-Jika repositori sudah tersedia, mulai dari folder proyek tanpa melakukan clone ulang. Di JupyterLab, buka notebook dan gunakan kernel dari lingkungan `.venv`. Pertahankan CSV di folder yang sama dengan notebook. Jalankan sel secara berurutan karena sel berikutnya menggunakan variabel dan hasil pengolahan dari sel sebelumnya.
+Di JupyterLab, buka notebook dan pilih kernel Python dari lingkungan `.venv`. `requirements.txt` menyediakan JupyterLab dan IPython kernel untuk menjalankan notebook secara lokal. Modul `os`, `datetime`, `re`, dan `unittest` sudah termasuk dalam pustaka standar Python.
 
-## Alur notebook
+## Catatan saat menjalankan sel
 
-1. **Business Understanding**: mengingat tujuan dan rencana proyek dari mini hands-on.
-2. **Import Library dan Muat Data**: membaca dataset Titanic.
-3. **Data Understanding**: memeriksa kualitas data dan mengeksplorasi pola keselamatan.
-4. **Data Preparation**: memilih fitur, memeriksa duplikasi, menangani nilai kosong, melakukan encoding dan scaling, serta menyiapkan data latih/uji.
-5. **Modeling dan Evaluating**: melatih Random Forest, membaca learning curve, dan mengevaluasi prediksi.
-6. **Inference**: memprediksi status keselamatan untuk profil contoh.
-7. **Kesimpulan**: merangkum temuan, hasil model, dan keterbatasan analisis.
-
-## Dataset dan keterbatasan
-
-`Titanic-Dataset.csv` berisi 891 baris dan 12 kolom. Target `Survived` bernilai `0` untuk tidak selamat dan `1` untuk selamat. Kolom lainnya mencakup identitas, kelas tiket, jenis kelamin, usia, keluarga yang ikut bepergian, harga tiket, kabin, dan pelabuhan keberangkatan.
-
-Dataset ini mewakili sebagian penumpang Titanic. Hubungan yang terlihat pada grafik belum membuktikan sebab-akibat. Prediksi profil contoh merupakan simulasi pembelajaran dan bukan kepastian nasib seseorang.
+- Beberapa sel sengaja memperlihatkan kesalahan, misalnya penggunaan reserved keyword sebagai variabel dan perubahan karakter string yang bersifat immutable. Baca penjelasannya, amati error, lalu lanjutkan ke sel berikutnya. **Run All** dapat berhenti pada contoh tersebut.
+- Bagian `while` memuat contoh kondisi yang salah dan dapat menyebabkan infinite loop jika nilai awal `x` positif. Gunakan **Interrupt Kernel** atau tombol stop jika perulangan tidak berhenti.
+- Sel `! python3 -V` bergantung pada tersedianya perintah `python3`. Jika tidak tersedia di Windows, gunakan sel `! python --version`.
+- Contoh modul `os` membuat lalu menghapus folder `new_directory` di direktori kerja. Pastikan nama tersebut belum digunakan sebelum menjalankan sel itu.
+- Sel yang memakai variabel atau fungsi dari sel sebelumnya perlu dijalankan sesuai urutan. Setelah restart kernel, jalankan kembali sel prasyaratnya.
+- Bagian opsional menyediakan data transaksinya sendiri pada masing-masing notebook; jalankan sel bagian itu secara berurutan. Data bersifat sintetis, dan perhitungan pendapatan tidak mencakup diskon, pajak, biaya, atau retur.
